@@ -13,77 +13,53 @@ Give the agent source material and a decision you need to make. Ask for a
 graph, a contract defining its rules, and a report separating observations,
 inferences and open questions. For a simple flowchart, skip the ontology.
 
-## Installation
+## Install
 
-Choose your agent. Each section is complete on its own. You need Git, Python 3 and the chosen agent. No other agent is required.
-
-Each install command copies the whole skill, including its references and validator. If the repository is already cloned, use your existing checkout. If the destination exists, compare it before updating; the copy command intentionally does not overwrite it.
+Run the command for your agent in a terminal. Each installs the complete skill globally; no other agent is required.
 
 ### Codex
 
 ```sh
-git clone https://github.com/mb-mal/tsingular-skills.git
-cd tsingular-skills
-python -c "from pathlib import Path; from shutil import copytree; copytree('multilayer-ontology-skill/multilayer-ontology', Path.home() / '.agents/skills/multilayer-ontology')"
+npx skills add mb-mal/tsingular-skills --skill multilayer-ontology -g -a codex
 ```
 
-Open a new session and select `$multilayer-ontology`.
-
-[Documentation](https://developers.openai.com/codex/skills/). Installation command checked; model invocation not tested in this repository's compatibility test.
+Start a new session and use `$multilayer-ontology`.
 
 ### OpenCode
 
 ```sh
-git clone https://github.com/mb-mal/tsingular-skills.git
-cd tsingular-skills
-python -c "from pathlib import Path; from shutil import copytree; copytree('multilayer-ontology-skill/multilayer-ontology', Path.home() / '.config/opencode/skills/multilayer-ontology')"
-opencode api skill.list | python -c "import json,sys; print([s['id'] for s in json.load(sys.stdin)['data'] if s['id']=='multilayer-ontology'])"
+npx skills add mb-mal/tsingular-skills --skill multilayer-ontology -g -a opencode
 ```
 
-Expect `['multilayer-ontology']`. In a new session, mention `@multilayer-ontology` and ask the agent to load it.
-
-[Documentation](https://opencode.ai/docs/skills/). Tested on OpenCode 2.6.7 with a local Qwen model.
+Start a new session and use `@multilayer-ontology`.
 
 ### Hermes Agent
 
 ```sh
-git clone https://github.com/mb-mal/tsingular-skills.git
-cd tsingular-skills
-python -c "import os; from pathlib import Path; from shutil import copytree; copytree('multilayer-ontology-skill/multilayer-ontology', Path(os.environ.get('HERMES_HOME') or Path.home() / '.hermes') / 'skills/multilayer-ontology')"
-hermes skills list
+hermes skills install mb-mal/tsingular-skills/multilayer-ontology-skill/multilayer-ontology
 ```
 
-Expect `multilayer-ontology` to be enabled. Start a new session using `/multilayer-ontology`, or run `hermes chat -s multilayer-ontology`. For a named profile, set `HERMES_HOME` to that profile's directory before installing.
-
-[Documentation](https://hermesagent.com/docs/user-guide/features/skills). Tested on Hermes Agent 1.1.2 using an isolated profile and a local Qwen model.
+Start a new session and use `/multilayer-ontology`.
 
 ### Claude Code
 
 ```sh
-git clone https://github.com/mb-mal/tsingular-skills.git
-cd tsingular-skills
-python -c "from pathlib import Path; from shutil import copytree; copytree('multilayer-ontology-skill/multilayer-ontology', Path.home() / '.claude/skills/multilayer-ontology')"
+npx skills add mb-mal/tsingular-skills --skill multilayer-ontology -g -a claude-code
 ```
 
-Open a new session and type `/multilayer-ontology`.
-
-[Documentation](https://code.claude.com/docs/en/skills). Instructions based on documentation; runtime not tested.
+Start a new session and use `/multilayer-ontology`.
 
 ### Cursor
 
 ```sh
-git clone https://github.com/mb-mal/tsingular-skills.git
-cd tsingular-skills
-python -c "from pathlib import Path; from shutil import copytree; copytree('multilayer-ontology-skill/multilayer-ontology', Path.home() / '.cursor/skills/multilayer-ontology')"
+npx skills add mb-mal/tsingular-skills --skill multilayer-ontology -g -a cursor
 ```
 
-In Agent chat, type `/` and select `multilayer-ontology`.
+In a new Agent chat, type `/` and select `multilayer-ontology`.
 
-[Documentation](https://cursor.com/docs/context/skills). Instructions based on documentation; runtime not tested.
+For other agents, run `npx skills add mb-mal/tsingular-skills --skill multilayer-ontology` and choose your agent. The [skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or newer.
 
-### Other compatible agents
-
-Clone the repository and copy the directory `multilayer-ontology-skill/multilayer-ontology/` intact to your agent's skills directory. Load the skill according to that agent's documentation. The package follows the [Agent Skills specification](https://agentskills.io/specification).
+**Verification:** The package was discovered through `npx skills add mb-mal/tsingular-skills --list`; Hermes' native `skills inspect` found all seven files. The skill was tested in OpenCode 2.6.7 and Hermes Agent 1.1.2 with a local Qwen model using the previous manual installation. Native install commands have not yet been end-to-end tested.
 
 ## Try it
 
@@ -105,12 +81,11 @@ Expect "Define the semantic spine", a link between R and T, and a schedule for T
 
 ## Check a graph
 
-From the checkout root, run the bundled [Python checker](multilayer-ontology-skill/multilayer-ontology/scripts/check_graph.py).
+From the installed skill directory, run the bundled [Python checker](multilayer-ontology-skill/multilayer-ontology/scripts/check_graph.py).
 It uses only the standard library. The self-test checks a valid graph, eight
 deliberate violations and a warning for unknown timing.
 
 ```sh
-cd multilayer-ontology-skill/multilayer-ontology
 python scripts/check_graph.py --self-test
 ```
 
