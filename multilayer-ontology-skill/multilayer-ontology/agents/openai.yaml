@@ -1,0 +1,14 @@
+interface:
+  display_name: Multilayer Ontology Graphs
+  short_description: Design, evolve and validate layered knowledge graphs
+  default_prompt: Build a multilayer ontology graph for this project and validate
+    its cross-layer invariants.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
